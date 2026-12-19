@@ -24,56 +24,48 @@
   --color-on-neon: var(--on-neon);
 }
 
-/* ---- light theme: paper white + cobalt blue + arcade yellow ---- */
+/* ---- light: warm paper + ink ---- */
 :root {
-  --canvas: #f2f4f8;
-  --surface: #ffffff;
-  --elevated: #e4e9f2;
-  --ink: #0a0d14;
-  --muted: #3e4759;
-  --faint: #6f7b91;
-  --line: #ccd5e2;
-  --line-strong: #0a0d14;
-  --accent: #1d4ed8;
-  --accent-hover: #173eae;
-  --on-accent: #ffffff;
-  --inverse: #0a0d14;
-  --on-inverse: #ffd84d;
-  --emerald: #0a9d68;
-  --neon: #ffd84d;
-  --on-neon: #0a0d14;
-  --glow-1: rgba(29, 78, 216, 0.1);
-  --glow-2: rgba(59, 130, 246, 0.16);
-  --glow-3: rgba(255, 216, 77, 0.16);
-  --grid-line: rgba(10, 13, 20, 0.055);
-  --shadow-hard: #0a0d14;
-  --card-shadow: 6px 6px 0 0 var(--shadow-hard);
+  --canvas: #f4f3ef;
+  --surface: #fbfaf7;
+  --elevated: #eae8e2;
+  --ink: #141414;
+  --muted: #4b4a46;
+  --faint: #7c7a74;
+  --line: #d8d5cd;
+  --line-strong: #141414;
+  --accent: #141414;
+  --accent-hover: #3a3936;
+  --on-accent: #fbfaf7;
+  --inverse: #141414;
+  --on-inverse: #fbfaf7;
+  --emerald: #141414;
+  --neon: #e6e3da;
+  --on-neon: #141414;
+  --shadow-hard: #141414;
+  --card-shadow: none;
 }
 
-/* ---- dark theme: obsidian black + electric blue + signal yellow ---- */
+/* ---- dark: warm black + chalk white ---- */
 [data-theme="dark"] {
-  --canvas: #07080c;
-  --surface: #0f1219;
-  --elevated: #171c28;
-  --ink: #f3f5fa;
-  --muted: #b4bccb;
-  --faint: #7b8599;
-  --line: #252c3c;
-  --line-strong: #f3f5fa;
-  --accent: #4d8dff;
-  --accent-hover: #74a7ff;
-  --on-accent: #05070d;
-  --inverse: #ffd84d;
-  --on-inverse: #07080c;
-  --emerald: #3ee08a;
-  --neon: #3b82f6;
-  --on-neon: #05070d;
-  --glow-1: rgba(77, 141, 255, 0.14);
-  --glow-2: rgba(59, 130, 246, 0.12);
-  --glow-3: rgba(255, 216, 77, 0.07);
-  --grid-line: rgba(243, 245, 250, 0.05);
-  --shadow-hard: #3b82f6;
-  --card-shadow: 6px 6px 0 0 var(--shadow-hard);
+  --canvas: #0b0b0a;
+  --surface: #121211;
+  --elevated: #1a1a18;
+  --ink: #f2f0ea;
+  --muted: #b6b3ab;
+  --faint: #807d76;
+  --line: #2a2926;
+  --line-strong: #f2f0ea;
+  --accent: #f2f0ea;
+  --accent-hover: #d8d5cd;
+  --on-accent: #0b0b0a;
+  --inverse: #f2f0ea;
+  --on-inverse: #0b0b0a;
+  --emerald: #f2f0ea;
+  --neon: #2a2926;
+  --on-neon: #f2f0ea;
+  --shadow-hard: #f2f0ea;
+  --card-shadow: none;
 }
 
 html {
@@ -92,16 +84,17 @@ body {
   font-family: var(--font-sans), "Inter", ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   line-height: 1.7;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
 }
 
 ::selection {
-  background: var(--neon);
-  color: var(--on-neon);
+  background: var(--ink);
+  color: var(--canvas);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
 }
 
 /* ---- scrollbar ---- */
@@ -112,12 +105,11 @@ body {
   background: var(--canvas);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--line-strong);
-  border-radius: 8px;
-  border: 2px solid var(--canvas);
+  background: var(--line);
+  border: 3px solid var(--canvas);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
+  background: var(--faint);
 }
 
 /* ---- smooth theme switch ---- */
@@ -136,10 +128,10 @@ body {
 /* ---- scroll reveal ---- */
 .js .reveal {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(16px);
   transition:
-    opacity 0.8s cubic-bezier(0.22, 0.61, 0.36, 1),
-    transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+    opacity 0.75s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 0.61, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, transform;
 }
@@ -154,7 +146,7 @@ body {
   background-repeat: no-repeat;
   background-position: left bottom;
   background-size: 0% 1px;
-  padding-bottom: 1px;
+  padding-bottom: 2px;
   transition: background-size 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 .link-sweep:hover,
@@ -162,50 +154,13 @@ body {
   background-size: 100% 1px;
 }
 
-/* ---- section rule draw-in ---- */
-.section-rule {
-  position: absolute;
-  top: -3px;
-  left: 0;
-  height: 4px;
-  width: 76px;
-  background: var(--neon);
-  outline: 2px solid var(--ink);
-  transform-origin: left;
-  transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
-  transition-delay: calc(var(--reveal-delay, 0ms) + 140ms);
-}
-.js .section-rule {
-  transform: scaleX(0);
-}
-.js .reveal.is-visible .section-rule {
-  transform: scaleX(1);
-}
-
-/* ---- stat number rise-in ---- */
-.stat-rise {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-}
-.stat-rise > span {
-  display: inline-block;
-}
-.js .reveal .stat-rise > span {
-  transform: translateY(112%);
-  transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
-  transition-delay: calc(var(--reveal-delay, 0ms) + var(--stat-i, 0) * 90ms);
-}
-.js .reveal.is-visible .stat-rise > span {
-  transform: none;
-}
-
-/* ---- skill dot pop-in ---- */
+/* ---- skill mark pop-in ---- */
 .skill-dot {
+  display: inline-block;
   transition:
     transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
     opacity 0.3s ease;
-  transition-delay: calc(var(--reveal-delay, 0ms) + var(--dot-i, 0) * 50ms);
+  transition-delay: calc(var(--reveal-delay, 0ms) + var(--dot-i, 0) * 45ms);
 }
 .js .reveal .skill-dot {
   transform: scale(0);
@@ -214,14 +169,6 @@ body {
 .js .reveal.is-visible .skill-dot {
   transform: scale(1);
   opacity: 1;
-}
-
-/* ---- pointer tilt ---- */
-.tilt {
-  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
-  will-change: transform;
-  transform-style: preserve-3d;
 }
 
 /* ---- mobile menu link stagger ---- */
@@ -251,7 +198,7 @@ body {
   animation: none;
 }
 ::view-transition-new(root) {
-  animation: theme-reveal 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation: theme-reveal 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 @keyframes theme-reveal {
   from {
@@ -262,48 +209,17 @@ body {
   }
 }
 
-/* ---- card hover ---- */
-.card-lift {
-  transition:
-    transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
-    border-color 0.3s ease,
-    background-color 0.3s ease,
-    box-shadow 0.3s ease;
-}
-.card-lift:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: var(--card-shadow);
-}
-
-/* ---- pressable button ---- */
-.btn-pop {
-  transition:
-    transform 0.2s cubic-bezier(0.22, 0.61, 0.36, 1),
-    box-shadow 0.2s cubic-bezier(0.22, 0.61, 0.36, 1),
-    background-color 0.3s ease,
-    color 0.3s ease,
-    border-color 0.3s ease;
-}
-.btn-pop:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0 0 var(--shadow-hard);
-}
-.btn-pop:active {
-  transform: translate(1px, 1px);
-  box-shadow: 2px 2px 0 0 var(--shadow-hard);
-}
-
 /* ---- marquee ---- */
 .marquee {
   position: relative;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee var(--marquee-duration, 36s) linear infinite;
+  animation: marquee var(--marquee-duration, 52s) linear infinite;
 }
 .marquee:hover .marquee-track {
   animation-play-state: paused;
@@ -315,29 +231,6 @@ body {
   to {
     transform: translateX(-50%);
   }
-}
-
-/* ---- subtle atmosphere: graph grid + drifting glows ---- */
-.atmosphere {
-  background-color: var(--canvas);
-  background-image:
-    radial-gradient(ellipse 55% 38% at 50% 0%, var(--glow-1), transparent 70%),
-    radial-gradient(ellipse 40% 32% at 88% 22%, var(--glow-2), transparent 70%),
-    radial-gradient(ellipse 40% 32% at 8% 72%, var(--glow-3), transparent 70%),
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size:
-    100% 100%,
-    100% 100%,
-    100% 100%,
-    56px 56px,
-    56px 56px;
-  background-attachment:
-    fixed,
-    fixed,
-    fixed,
-    scroll,
-    scroll;
 }
 
 /* ---- motion preferences ---- */
@@ -353,28 +246,11 @@ body {
   .marquee-track {
     animation: none;
   }
-  .card-lift,
-  .card-lift:hover,
-  .btn-pop,
-  .btn-pop:hover,
-  .btn-pop:active {
-    transform: none;
-    transition: none;
-  }
-  .btn-pop:hover {
-    box-shadow: none;
-  }
-  .tilt {
-    transform: none !important;
-    transition: none;
-  }
-  .stat-rise > span,
   .skill-dot {
     transform: none !important;
     opacity: 1 !important;
     transition: none !important;
   }
-  .section-rule,
   .menu-link {
     transition: none;
   }

@@ -12,23 +12,22 @@ export default function Journey() {
           eyebrow="Journey"
           title={
             <>
-              The road{" "}
-              <span className="font-serif font-normal text-accent italic">so far</span>.
+              The road <span className="italic">so far</span>.
             </>
           }
         />
 
-        <div className="mt-12">
+        <div className="mt-12 border-t border-ink">
           {journey.map((milestone, i) => (
             <Reveal key={`${milestone.title}-${i}`} delay={i * 60}>
-              <div className="group grid gap-3 border-t-2 border-ink py-8 transition-colors sm:grid-cols-12 sm:gap-6">
-                <p className="font-serif text-2xl text-accent italic sm:col-span-2">
+              <div className="group grid gap-3 border-b border-line py-8 sm:grid-cols-12 sm:gap-6">
+                <p className="font-serif text-2xl text-faint italic transition-colors group-hover:text-ink sm:col-span-2">
                   {milestone.year}
                 </p>
-                <h3 className="font-display text-lg font-bold tracking-tight text-ink transition-colors group-hover:text-accent sm:col-span-4">
+                <h3 className="font-serif text-2xl leading-snug tracking-tight text-ink sm:col-span-4">
                   {milestone.title}
                 </h3>
-                <p className="max-w-xl leading-relaxed text-muted sm:col-span-6">
+                <p className="max-w-xl text-[15px] leading-relaxed text-muted sm:col-span-6">
                   {milestone.description}
                 </p>
               </div>
@@ -36,19 +35,16 @@ export default function Journey() {
           ))}
 
           <Reveal>
-            <div className="flex flex-col items-start justify-between gap-5 border-t-2 border-ink pt-8 sm:flex-row sm:items-center">
-              <p className="font-serif text-xl text-ink italic sm:text-2xl">
-                2026 —{" "}
-                <span className="text-accent">
-                  Next chapter: internships &amp; freelance.
-                </span>
+            <div className="flex flex-col items-start justify-between gap-5 py-8 sm:flex-row sm:items-baseline">
+              <p className="font-serif text-2xl text-ink italic sm:text-[1.7rem]">
+                2026 — Next chapter: internships &amp; freelance.
               </p>
               <a
                 href="#contact"
-                className="btn-pop group inline-flex shrink-0 items-center gap-2 rounded-full border-2 border-ink bg-accent px-5 py-2.5 text-sm font-bold text-on-accent"
+                className="group inline-flex shrink-0 items-center gap-2 border-b border-ink pb-1 font-mono text-[11px] font-medium tracking-[0.18em] text-ink uppercase"
               >
                 Work with me
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
           </Reveal>

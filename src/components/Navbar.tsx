@@ -53,48 +53,51 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-[80] px-4 pt-4 sm:px-6">
-        <div
-          className={`mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border-2 px-3 py-2 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 sm:px-4 ${
-            scrolled
-              ? "border-ink bg-canvas/90 shadow-[4px_4px_0_0_var(--shadow-hard)] backdrop-blur-xl"
-              : "border-transparent bg-transparent"
-          }`}
-        >
-          <a href="#top" className="group flex items-center gap-2.5 pl-1">
-            <span className="font-display flex h-8 w-8 items-center justify-center rounded-full border-2 border-ink bg-inverse text-[13px] font-bold text-on-inverse transition-transform duration-300 group-hover:-rotate-6">
-              HP
+      <header
+        className={`fixed inset-x-0 top-0 z-[80] border-b transition-colors duration-300 ${
+          scrolled ? "border-line bg-canvas/90 backdrop-blur-md" : "border-transparent"
+        }`}
+      >
+        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+          <a href="#top" className="group flex items-center gap-3">
+            <span className="font-serif flex h-8 w-8 items-center justify-center border border-ink bg-ink text-base leading-none text-on-accent transition-colors duration-300 group-hover:bg-canvas group-hover:text-ink">
+              H
             </span>
-            <span className="font-display hidden text-sm font-semibold tracking-tight text-ink sm:block">
+            <span className="font-serif text-xl leading-none tracking-tight text-ink">
               Hariom Pathak
             </span>
           </a>
 
-          <nav className="hidden items-center gap-0.5 rounded-full border-2 border-ink bg-surface p-1 md:flex">
-            {navLinks.map((link) => {
+          <nav className="hidden items-center gap-7 md:flex">
+            {navLinks.map((link, i) => {
               const isActive = active === link.href.replace("#", "");
               return (
                 <a
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? "location" : undefined}
-                  className={`rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-colors duration-300 lg:px-4 ${
-                    isActive
-                      ? "bg-accent text-on-accent"
-                      : "text-muted hover:bg-neon hover:text-on-neon"
+                  className={`group relative pb-1 font-mono text-[10px] tracking-[0.18em] uppercase transition-colors ${
+                    isActive ? "text-ink" : "text-muted hover:text-ink"
                   }`}
                 >
+                  <span className="mr-1 text-faint">0{i + 1}</span>
                   {link.label}
+                  <span
+                    aria-hidden
+                    className={`absolute inset-x-0 bottom-0 h-px origin-left bg-ink transition-transform duration-300 ${
+                      isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                    }`}
+                  />
                 </a>
               );
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <ThemeToggle />
             <a
               href="#contact"
-              className="btn-pop group hidden items-center gap-1.5 rounded-full border-2 border-ink bg-accent px-4 py-2 text-[13px] font-bold text-on-accent sm:inline-flex"
+              className="group hidden items-center gap-1.5 border border-ink px-4 py-2 font-mono text-[10px] font-medium tracking-[0.18em] text-ink uppercase transition-colors duration-300 hover:bg-ink hover:text-canvas sm:inline-flex"
             >
               Let&apos;s talk
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -102,9 +105,9 @@ export default function Navbar() {
             <button
               onClick={() => setOpen(true)}
               aria-label="Open menu"
-              className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink text-ink transition-colors hover:bg-neon hover:text-on-neon md:hidden"
+              className="flex h-9 w-9 items-center justify-center border border-ink text-ink transition-colors hover:bg-ink hover:text-canvas md:hidden"
             >
-              <Menu className="h-5 w-5" />
+              <Menu className="h-4 w-4" />
             </button>
           </div>
         </div>
@@ -118,23 +121,23 @@ export default function Navbar() {
           open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
         }`}
       >
-        <div className="flex h-20 items-center justify-between px-6">
-          <span className="font-mono text-[11px] tracking-[0.2em] text-faint uppercase">
-            Menu
+        <div className="flex h-16 items-center justify-between border-b border-line px-5">
+          <span className="font-mono text-[10px] tracking-[0.22em] text-faint uppercase">
+            Index
           </span>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <ThemeToggle />
             <button
               onClick={() => setOpen(false)}
               aria-label="Close menu"
-              className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink text-ink transition-colors hover:bg-neon hover:text-on-neon"
+              className="flex h-9 w-9 items-center justify-center border border-ink text-ink transition-colors hover:bg-ink hover:text-canvas"
             >
-              <X className="h-5 w-5" />
+              <X className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        <nav className="flex flex-1 flex-col justify-center gap-0 px-6">
+        <nav className="flex flex-1 flex-col justify-center px-5">
           {navLinks.map((link, i) => {
             const isActive = active === link.href.replace("#", "");
             return (
@@ -143,23 +146,23 @@ export default function Navbar() {
                 href={link.href}
                 onClick={() => setOpen(false)}
                 aria-current={isActive ? "location" : undefined}
-                className="menu-link group flex items-baseline gap-4 border-b border-line py-4"
+                className="menu-link group flex items-baseline gap-4 border-b border-line py-5 first:border-t first:border-line"
                 style={{
                   opacity: open ? 1 : 0,
-                  transform: open ? "none" : "translateY(14px)",
+                  transform: open ? "none" : "translateY(12px)",
                   transitionDelay: open ? `${120 + i * 55}ms` : "0ms",
                 }}
               >
                 <span
-                  className={`font-serif text-lg italic transition-colors ${
-                    isActive ? "text-accent" : "text-accent/70"
+                  className={`font-mono text-[10px] tracking-[0.18em] ${
+                    isActive ? "text-ink" : "text-faint"
                   }`}
                 >
                   0{i + 1}
                 </span>
                 <span
-                  className={`font-display text-4xl font-bold tracking-tight transition-colors group-hover:text-accent ${
-                    isActive ? "text-accent" : "text-ink"
+                  className={`font-serif text-4xl leading-none tracking-tight transition-colors ${
+                    isActive ? "text-ink italic" : "text-ink group-hover:italic"
                   }`}
                 >
                   {link.label}
@@ -169,8 +172,8 @@ export default function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center justify-between gap-4 px-6 pb-10">
-          <p className="font-mono text-[11px] tracking-[0.16em] text-faint uppercase">
+        <div className="flex items-center justify-between gap-4 border-t border-line px-5 py-6">
+          <p className="font-mono text-[10px] tracking-[0.16em] text-faint uppercase">
             {profile.availability}
           </p>
           <div className="flex gap-4">
@@ -180,7 +183,7 @@ export default function Navbar() {
                 href={s.href}
                 target="_blank"
                 rel="noreferrer"
-                className="font-mono text-[11px] tracking-[0.16em] text-muted uppercase"
+                className="font-mono text-[10px] tracking-[0.16em] text-muted uppercase transition-colors hover:text-ink"
               >
                 {s.label}
               </a>

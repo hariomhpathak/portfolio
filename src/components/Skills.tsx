@@ -16,7 +16,7 @@ function LevelDots({ level, base }: { level: string; base: number }) {
       {[0, 1, 2, 3].map((i) => (
         <span
           key={i}
-          className={`skill-dot h-1.5 w-1.5 rounded-full ${i < filled ? "bg-accent" : "bg-ink/15"}`}
+          className={`skill-dot h-[5px] w-[5px] ${i < filled ? "bg-ink" : "border border-line"}`}
           style={{ "--dot-i": base + i } as CSSProperties}
         />
       ))}
@@ -33,8 +33,7 @@ export default function Skills() {
           eyebrow="Skills"
           title={
             <>
-              A sharp, modern{" "}
-              <span className="font-serif font-normal text-accent italic">toolbox</span>.
+              A sharp, modern <span className="italic">toolbox</span>.
             </>
           }
         />
@@ -42,18 +41,18 @@ export default function Skills() {
         <div className="mt-12 grid gap-10 md:grid-cols-3">
           {skillGroups.map((group, i) => (
             <Reveal key={group.title} delay={i * 80}>
-              <div className="border-t-2 border-ink pt-5">
-                <div className="flex items-baseline justify-between">
-                  <h3 className="font-display text-lg font-bold text-ink">
-                    {group.title}
-                  </h3>
-                  <span className="font-mono text-[11px] text-faint">({group.index})</span>
+              <div className="border-t border-ink pt-4">
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="font-serif text-xl text-ink">{group.title}</h3>
+                  <span className="font-mono text-[10px] tracking-[0.16em] text-faint">
+                    ({group.index})
+                  </span>
                 </div>
                 <ul className="mt-4">
                   {group.skills.map((skill, row) => (
                     <li
                       key={skill.name}
-                      className="flex items-center justify-between gap-4 border-b border-line py-3 transition-transform duration-300 last:border-b-0 hover:translate-x-1"
+                      className="flex items-center justify-between gap-4 border-b border-line py-3 last:border-b-0"
                     >
                       <span className="text-sm text-muted">{skill.name}</span>
                       <LevelDots level={skill.level} base={row * 4} />
@@ -66,11 +65,13 @@ export default function Skills() {
         </div>
 
         <Reveal delay={200}>
-          <p className="mt-12 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-faint">
-            <span className="font-mono text-[11px] font-bold tracking-[0.16em] text-accent uppercase">
+          <p className="mt-12 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-line pt-5 text-sm text-faint">
+            <span className="font-mono text-[10px] font-medium tracking-[0.18em] text-ink uppercase">
               Always learning
             </span>
-            currently exploring databases, auth &amp; system design.
+            <span className="font-serif text-lg text-muted italic">
+              currently exploring databases, auth &amp; system design.
+            </span>
           </p>
         </Reveal>
       </div>

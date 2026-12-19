@@ -6,17 +6,15 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t-2 border-ink">
+    <footer className="border-t border-ink">
       <div className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8">
         <div className="flex flex-col justify-between gap-10 md:flex-row md:items-start">
           <div>
-            <a href="#top" className="group inline-flex items-center gap-2.5">
-              <span className="font-display flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-inverse text-sm font-bold text-on-inverse transition-transform duration-300 group-hover:-rotate-6">
-                HP
+            <a href="#top" className="group inline-flex items-center gap-3">
+              <span className="font-serif flex h-9 w-9 items-center justify-center border border-ink bg-ink text-base leading-none text-on-accent transition-colors duration-300 group-hover:bg-canvas group-hover:text-ink">
+                H
               </span>
-              <span className="font-display text-lg font-semibold tracking-tight text-ink">
-                Hariom Pathak
-              </span>
+              <span className="font-serif text-xl leading-none text-ink">Hariom Pathak</span>
             </a>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-faint">
               {profile.tagline}. Building fast, minimal products with Next.js &amp; TypeScript.
@@ -25,7 +23,7 @@ export default function Footer() {
 
           <nav className="flex gap-12 sm:gap-16">
             <div>
-              <p className="font-mono text-[10px] tracking-[0.18em] text-faint uppercase">
+              <p className="font-mono text-[10px] tracking-[0.2em] text-faint uppercase">
                 Sitemap
               </p>
               <ul className="mt-4 space-y-2.5">
@@ -33,7 +31,7 @@ export default function Footer() {
                   <li key={l.href}>
                     <a
                       href={l.href}
-                      className="text-sm text-muted transition-colors hover:text-accent"
+                      className="link-sweep text-sm text-muted transition-colors hover:text-ink"
                     >
                       {l.label}
                     </a>
@@ -42,7 +40,7 @@ export default function Footer() {
               </ul>
             </div>
             <div>
-              <p className="font-mono text-[10px] tracking-[0.18em] text-faint uppercase">
+              <p className="font-mono text-[10px] tracking-[0.2em] text-faint uppercase">
                 Socials
               </p>
               <ul className="mt-4 space-y-2.5">
@@ -52,7 +50,7 @@ export default function Footer() {
                       href={s.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-sm text-muted transition-colors hover:text-accent"
+                      className="link-sweep text-sm text-muted transition-colors hover:text-ink"
                     >
                       {s.label}
                     </a>
@@ -67,7 +65,7 @@ export default function Footer() {
             <a
               href="#top"
               aria-label="Back to top"
-              className="btn-pop group flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink bg-surface text-ink hover:bg-inverse hover:text-on-inverse"
+              className="group flex h-10 w-10 items-center justify-center border border-ink text-ink transition-colors duration-300 hover:bg-ink hover:text-canvas"
             >
               <ArrowUp className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5" />
             </a>

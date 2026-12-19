@@ -79,17 +79,17 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
       onClick={toggle}
       aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
       title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-      className={`group flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink text-ink transition-colors hover:bg-accent hover:text-on-accent ${className}`}
+      className={`group flex h-9 w-9 items-center justify-center border border-ink text-ink transition-colors duration-300 hover:bg-ink hover:text-canvas ${className}`}
     >
       {theme === "dark" ? (
         <Sun
           key="sun"
-          className="theme-icon h-[18px] w-[18px] transition-transform duration-300 group-hover:rotate-45"
+          className="theme-icon h-4 w-4 transition-transform duration-300 group-hover:rotate-45"
         />
       ) : (
         <Moon
           key="moon"
-          className="theme-icon h-[18px] w-[18px] transition-transform duration-300 group-hover:-rotate-12"
+          className="theme-icon h-4 w-4 transition-transform duration-300 group-hover:-rotate-12"
         />
       )}
     </button>

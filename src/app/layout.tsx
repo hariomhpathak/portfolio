@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Inter_Tight, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import InlineScript from "@/components/InlineScript";
 import "./globals.css";
 
 const display = Inter_Tight({
@@ -53,7 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <InlineScript html={themeScript} />
       </head>
       <body
         className={`${display.variable} ${sans.variable} ${mono.variable} ${serif.variable} bg-canvas text-muted antialiased`}

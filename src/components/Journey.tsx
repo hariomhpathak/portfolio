@@ -1,41 +1,57 @@
+import { ArrowUpRight } from "lucide-react";
+import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { journey } from "@/data/portfolio";
 
 export default function Journey() {
   return (
-    <section id="journey" className="relative scroll-mt-20 border-t border-white/10 bg-[#0d0d0d]">
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-        <SectionHeading index="04" eyebrow="Journey" title="The road so far." />
+    <section id="journey" className="scroll-mt-24 py-20 sm:py-28">
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+        <SectionHeading
+          index="04"
+          eyebrow="Journey"
+          title={
+            <>
+              The road{" "}
+              <span className="font-serif font-normal text-accent italic">so far</span>.
+            </>
+          }
+        />
 
         <div className="mt-12">
-          {journey.map((m, i) => (
-            <div
-              key={`${m.title}-${i}`}
-              className="grid gap-3 border-t border-white/10 py-8 last:border-b sm:grid-cols-12 sm:gap-6 sm:px-4"
-            >
-              <p className="font-display text-xl font-bold text-neutral-500 sm:col-span-2 sm:text-2xl">
-                {m.year}
-              </p>
-              <h3 className="font-display text-lg font-bold tracking-tight sm:col-span-4 sm:text-xl">
-                {m.title}
-              </h3>
-              <p className="leading-relaxed text-neutral-400 sm:col-span-6">
-                {m.description}
-              </p>
-            </div>
+          {journey.map((milestone, i) => (
+            <Reveal key={`${milestone.title}-${i}`} delay={i * 60}>
+              <div className="grid gap-3 border-t border-line py-8 sm:grid-cols-12 sm:gap-6">
+                <p className="font-serif text-2xl text-accent italic sm:col-span-2">
+                  {milestone.year}
+                </p>
+                <h3 className="font-display text-lg font-semibold tracking-tight text-ink sm:col-span-4">
+                  {milestone.title}
+                </h3>
+                <p className="max-w-xl leading-relaxed text-muted sm:col-span-6">
+                  {milestone.description}
+                </p>
+              </div>
+            </Reveal>
           ))}
-        </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl border border-dashed border-white/20 px-6 py-6 sm:flex-row sm:items-center">
-          <p className="font-mono text-xs tracking-[0.25em] text-neutral-400 uppercase">
-            2026 — <span className="text-white">Next chapter: internships & freelance</span>
-          </p>
-          <a
-            href="#contact"
-            className="rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-black hover:bg-neutral-300"
-          >
-            Work with me
-          </a>
+          <Reveal>
+            <div className="flex flex-col items-start justify-between gap-5 border-t border-line pt-8 sm:flex-row sm:items-center">
+              <p className="font-serif text-xl text-ink italic sm:text-2xl">
+                2026 —{" "}
+                <span className="text-accent">
+                  Next chapter: internships &amp; freelance.
+                </span>
+              </p>
+              <a
+                href="#contact"
+                className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover active:scale-[0.98]"
+              >
+                Work with me
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

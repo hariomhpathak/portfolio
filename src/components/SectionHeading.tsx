@@ -1,28 +1,32 @@
+import type { ReactNode } from "react";
+import Reveal from "./Reveal";
+
 export default function SectionHeading({
   index,
   eyebrow,
   title,
+  description,
 }: {
   index: string;
   eyebrow: string;
-  title: string;
+  title: ReactNode;
+  description?: string;
 }) {
   return (
-    <div className="flex items-end justify-between gap-6 border-b border-white/10 pb-6">
-      <div>
-          <p className="font-mono text-xs tracking-[0.3em] text-[#718096] uppercase">
-            <span className="text-[#5B8CFF]">{index}</span> — {eyebrow}
-          </p>
-          <h2 className="font-display mt-3 text-3xl font-bold tracking-tight text-balance text-[#F5F7FF] sm:text-4xl lg:text-5xl">
-          {title}
-        </h2>
+    <Reveal>
+      <div className="grid gap-5 border-t border-line pt-6 md:grid-cols-12 md:gap-8">
+        <p className="font-mono text-[11px] tracking-[0.18em] text-faint uppercase md:col-span-3">
+          <span className="text-accent">{index}</span> / {eyebrow}
+        </p>
+        <div className="md:col-span-9">
+          <h2 className="font-display max-w-3xl text-3xl leading-[1.08] font-semibold tracking-[-0.02em] text-ink sm:text-4xl lg:text-[2.9rem]">
+            {title}
+          </h2>
+          {description && (
+            <p className="mt-4 max-w-xl leading-relaxed text-muted">{description}</p>
+          )}
+        </div>
       </div>
-      <span
-        aria-hidden
-        className="font-display text-outline hidden text-7xl font-bold select-none lg:block"
-      >
-        {index}
-      </span>
-    </div>
+    </Reveal>
   );
 }

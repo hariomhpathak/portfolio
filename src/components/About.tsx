@@ -1,110 +1,100 @@
-import Image from "next/image";
-import { GraduationCap, Rocket, ArrowUpRight } from "lucide-react";
+import { Compass, GraduationCap } from "lucide-react";
+import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { profile } from "@/data/portfolio";
 
 export default function About() {
   return (
-    <section id="about" className="relative scroll-mt-20 bg-[#050B18]">
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-        <SectionHeading index="01" eyebrow="About" title="Student by day, builder by night." />
+    <section id="about" className="scroll-mt-24 py-20 sm:py-28">
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+        <SectionHeading
+          index="01"
+          eyebrow="About"
+          title={
+            <>
+              Student by day,{" "}
+              <span className="font-serif font-normal text-accent italic">builder</span> by
+              night.
+            </>
+          }
+        />
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* portrait card */}
-          <div className="lg:col-span-5">
-            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0D1728]">
-              <div className="relative flex aspect-[4/5] flex-col items-center justify-center p-8 sm:aspect-square lg:aspect-[4/5]">
-                <div className="relative h-36 w-36 overflow-hidden rounded-full ring-4 ring-white/10 sm:h-44 sm:w-44">
-                  <Image
-                    src="/image.jpeg"
-                    alt="Hariom Pathak"
-                    width={352}
-                    height={352}
-                    priority
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <p className="font-display mt-6 text-xl font-bold text-[#F5F7FF]">Hariom Pathak</p>
-                <p className="mt-1 font-mono text-xs tracking-[0.2em] text-[#718096] uppercase">
-                  {profile.role}
-                </p>
-                <div className="mt-6 flex flex-wrap justify-center gap-2">
-                  {["Next.js", "TypeScript", "Tailwind"].map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-[#AAB4C5]"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div className="relative flex items-center justify-between border-t border-white/10 px-6 py-4">
-                <span className="font-mono text-[11px] tracking-[0.2em] text-[#718096] uppercase">
-                  EST. 2024 — v2.0
+        <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <Reveal className="lg:col-span-4">
+            <div className="flex h-full flex-col justify-between gap-10">
+              <div>
+                <span
+                  aria-hidden
+                  className="font-serif block text-5xl leading-none text-accent italic"
+                >
+                  &ldquo;
                 </span>
-                <span className="h-2 w-2 rounded-full bg-emerald-400" />
-              </div>
-            </div>
-          </div>
-
-          {/* bio */}
-          <div className="lg:col-span-7">
-            {profile.bio.map((para, i) => (
-              <p
-                key={i}
-                className={
-                  i === 0
-                    ? "text-lg leading-relaxed text-[#F5F7FF] sm:text-xl font-medium"
-                    : "mt-5 leading-relaxed text-[#AAB4C5]"
-                }
-              >
-                {para}
-              </p>
-            ))}
-
-            <div className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2">
-              <div className="bg-[#081225] p-6">
-                <GraduationCap className="h-5 w-5 text-[#5B8CFF]" />
-                <p className="mt-3 font-semibold text-[#F5F7FF]">Education</p>
-                <p className="mt-1 text-sm leading-relaxed text-[#AAB4C5]">
-                  Diploma in Information Technology, 2nd year at{" "}
-                  <span className="font-medium text-[#F5F7FF]">{profile.college}</span> — data
-                  structures, DBMS, web tech & software engineering.
+                <p className="font-serif mt-1 text-[1.7rem] leading-[1.25] text-ink italic">
+                  I care about the details: typography, motion, performance and pixel-perfect
+                  responsive layouts.
                 </p>
               </div>
-              <div className="bg-[#081225] p-6">
-                <Rocket className="h-5 w-5 text-[#5B8CFF]" />
-                <p className="mt-3 font-semibold text-[#F5F7FF]">Right now</p>
-                <ul className="mt-1 space-y-1 text-sm leading-relaxed text-[#AAB4C5]">
+
+              <dl className="space-y-3 border-t border-line pt-6 text-sm">
+                <div className="flex justify-between gap-4">
+                  <dt className="text-faint">Based in</dt>
+                  <dd className="text-right text-ink">{profile.location}</dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-faint">Studying</dt>
+                  <dd className="text-right text-ink">{profile.tagline}</dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-faint">Focus</dt>
+                  <dd className="text-right text-ink">Next.js · TypeScript</dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-faint">Status</dt>
+                  <dd className="flex items-center gap-2 text-right text-ink">
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald" />
+                    Open to internships
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </Reveal>
+
+          <Reveal delay={100} className="lg:col-span-8">
+            <div className="space-y-5">
+              <p className="text-xl leading-relaxed text-ink sm:text-2xl sm:leading-relaxed">
+                {profile.bio[0]}
+              </p>
+              {profile.bio.slice(1).map((para, i) => (
+                <p key={i} className="max-w-2xl leading-relaxed text-muted">
+                  {para}
+                </p>
+              ))}
+            </div>
+
+            <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+              <div className="bg-surface p-6 sm:p-7">
+                <GraduationCap className="h-5 w-5 text-accent" />
+                <p className="font-display mt-4 font-semibold text-ink">Education</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                  Diploma in Information Technology, 2nd year at{" "}
+                  <span className="font-medium text-ink">{profile.college}</span> — data
+                  structures, DBMS, web tech &amp; software engineering.
+                </p>
+              </div>
+              <div className="bg-surface p-6 sm:p-7">
+                <Compass className="h-5 w-5 text-accent" />
+                <p className="font-display mt-4 font-semibold text-ink">Right now</p>
+                <ul className="mt-1.5 space-y-1.5 text-sm leading-relaxed text-muted">
                   {profile.currently.map((c) => (
-                    <li key={c} className="flex gap-2">
-                      <span className="text-[#5B8CFF]">→</span> {c}
+                    <li key={c} className="flex gap-2.5">
+                      <span className="text-accent">→</span>
+                      {c}
                     </li>
                   ))}
                 </ul>
               </div>
             </div>
-
-            <a
-              href="https://fineprint.hariompathak.in"
-              target="_blank"
-              rel="noreferrer"
-              className="mt-8 flex items-center justify-between rounded-2xl border border-white/10 bg-[#0D1728] px-6 py-5 text-[#F5F7FF] transition-colors hover:border-white/25"
-            >
-              <div>
-                <p className="font-mono text-[11px] tracking-[0.2em] text-[#718096] uppercase">
-                  Latest launch
-                </p>
-                <p className="font-display text-lg font-bold">
-                  FinePrint — live in production
-                </p>
-              </div>
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F5F7FF] text-[#050B18]">
-                <ArrowUpRight className="h-5 w-5" />
-              </span>
-            </a>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

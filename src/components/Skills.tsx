@@ -1,43 +1,76 @@
+import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { skillGroups } from "@/data/portfolio";
 
+const levels: Record<string, number> = {
+  Proficient: 4,
+  Advanced: 3,
+  Familiar: 2,
+};
+
+function LevelDots({ level }: { level: string }) {
+  const filled = levels[level] ?? 2;
+  return (
+    <span className="flex items-center gap-1" title={level} aria-label={level}>
+      {[0, 1, 2, 3].map((i) => (
+        <span
+          key={i}
+          className={`h-1.5 w-1.5 rounded-full ${i < filled ? "bg-accent" : "bg-ink/15"}`}
+        />
+      ))}
+    </span>
+  );
+}
+
 export default function Skills() {
   return (
-    <section id="skills" className="relative scroll-mt-20 border-t border-white/10 bg-[#0d0d0d]">
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-        <SectionHeading index="02" eyebrow="Skills" title="A sharp, modern toolbox." />
+    <section id="skills" className="scroll-mt-24 py-20 sm:py-28">
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+        <SectionHeading
+          index="03"
+          eyebrow="Skills"
+          title={
+            <>
+              A sharp, modern{" "}
+              <span className="font-serif font-normal text-accent italic">toolbox</span>.
+            </>
+          }
+        />
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {skillGroups.map((group) => (
-            <div
-              key={group.title}
-              className="flex h-full flex-col rounded-2xl border border-white/10 bg-[#111111] p-6 sm:p-7"
-            >
-              <p className="font-mono text-xs tracking-[0.3em] text-neutral-500 uppercase">
-                {group.index}
-              </p>
-              <h3 className="font-display mt-2 text-xl font-bold">{group.title}</h3>
-              <ul className="mt-6 flex-1 space-y-1">
-                {group.skills.map((skill) => (
-                  <li
-                    key={skill.name}
-                    className="flex items-center justify-between rounded-lg px-3 py-2.5 hover:bg-white hover:text-black"
-                  >
-                    <span className="text-sm font-medium">{skill.name}</span>
-                    <span className="font-mono text-[11px] tracking-wider uppercase opacity-50">
-                      {skill.level}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <div className="mt-12 grid gap-10 md:grid-cols-3">
+          {skillGroups.map((group, i) => (
+            <Reveal key={group.title} delay={i * 80}>
+              <div className="border-t border-line pt-5">
+                <div className="flex items-baseline justify-between">
+                  <h3 className="font-display text-lg font-semibold text-ink">
+                    {group.title}
+                  </h3>
+                  <span className="font-mono text-[11px] text-faint">({group.index})</span>
+                </div>
+                <ul className="mt-4">
+                  {group.skills.map((skill) => (
+                    <li
+                      key={skill.name}
+                      className="flex items-center justify-between gap-4 border-b border-line py-3 last:border-b-0"
+                    >
+                      <span className="text-sm text-muted">{skill.name}</span>
+                      <LevelDots level={skill.level} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
           ))}
         </div>
 
-        <p className="mt-10 text-center font-mono text-xs tracking-[0.25em] text-neutral-500 uppercase">
-          Always learning — currently exploring{" "}
-          <span className="text-white">databases, auth & system design</span>
-        </p>
+        <Reveal delay={200}>
+          <p className="mt-12 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-faint">
+            <span className="font-mono text-[11px] tracking-[0.16em] text-accent uppercase">
+              Always learning
+            </span>
+            currently exploring databases, auth &amp; system design.
+          </p>
+        </Reveal>
       </div>
     </section>
   );

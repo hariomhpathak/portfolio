@@ -1,15 +1,25 @@
+import type { CSSProperties } from "react";
 import { marqueeItems } from "@/data/portfolio";
 
 export default function Marquee() {
+  const items = [...marqueeItems, ...marqueeItems];
+
   return (
-    <div className="relative overflow-hidden border-y border-white/10 bg-[#081225] py-5">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-2 gap-y-3 px-5">
-        {marqueeItems.map((item) => (
-          <span key={item} className="flex items-center">
-            <span className="font-display px-4 text-lg font-bold tracking-tight whitespace-nowrap text-[#F5F7FF] sm:text-xl">
+    <div className="marquee border-y border-line bg-elevated py-3.5">
+      <div
+        className="marquee-track"
+        style={{ "--marquee-duration": "42s" } as CSSProperties}
+      >
+        {items.map((item, i) => (
+          <span
+            key={`${item}-${i}`}
+            aria-hidden={i >= marqueeItems.length}
+            className="flex shrink-0 items-center gap-7 px-7"
+          >
+            <span className="font-mono text-[11px] font-medium tracking-[0.2em] text-muted uppercase">
               {item}
             </span>
-            <span className="h-1.5 w-1.5 rounded-full bg-white/20" aria-hidden />
+            <span className="h-1.5 w-1.5 shrink-0 rotate-45 bg-accent/60" aria-hidden />
           </span>
         ))}
       </div>

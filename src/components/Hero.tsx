@@ -1,92 +1,160 @@
+import Image from "next/image";
 import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
+import Reveal from "./Reveal";
 import { profile, socials, stats } from "@/data/portfolio";
 
 export default function Hero() {
   return (
-    <section id="top" className="relative flex min-h-svh flex-col bg-[#050B18]">
-      <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 pt-28 pb-10 sm:px-8">
-        {/* status row */}
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#0D1728] px-4 py-1.5 font-mono text-[11px] tracking-[0.2em] text-[#AAB4C5] uppercase">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            {profile.availability}
-          </span>
-          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.2em] text-[#718096] uppercase">
-            <MapPin className="h-3.5 w-3.5" /> {profile.location}
-          </span>
-        </div>
-
-        {/* name */}
-        <h1 className="font-display mt-8 leading-[1.02] font-bold tracking-tight text-[#F5F7FF]">
-          <span className="block text-[clamp(2.25rem,5vw,4rem)]">HARIOM</span>
-            <span className="block text-[clamp(2.25rem,5vw,4rem)]">
-              PATHAK
+    <section id="top" className="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20">
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+        {/* top meta */}
+        <Reveal>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5 font-mono text-[11px] tracking-[0.18em] text-faint uppercase">
+            <span>Portfolio — 2026</span>
+            <span className="flex items-center gap-2 text-muted">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald opacity-60 motion-reduce:animate-none" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald" />
+              </span>
+              {profile.availability}
             </span>
-        </h1>
-
-        {/* sub */}
-        <div className="mt-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-            <p className="max-w-xl text-base leading-relaxed text-[#AAB4C5]">
-            <span className="font-medium text-[#F5F7FF]">{profile.tagline}</span>
-            <br />
-            I design & build fast, minimal web experiences with{" "}
-            <span className="font-semibold text-[#F5F7FF]">Next.js</span> and{" "}
-            <span className="font-semibold text-[#F5F7FF]">TypeScript</span> — most recently{" "}
-            <a
-              href="https://fineprint.hariompathak.in"
-              target="_blank"
-              rel="noreferrer"
-                className="font-medium text-[#5B8CFF] underline underline-offset-4 hover:opacity-80"
-            >
-              FinePrint
-            </a>
-            , live on my own domain.
-          </p>
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href="#work"
-              className="inline-flex items-center gap-2 rounded-full bg-[#4F7CFF] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#5B8CFF]"
-            >
-              View work
-              <ArrowDown className="h-4 w-4" />
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-transparent px-7 py-3.5 text-sm font-semibold text-[#F5F7FF] transition-colors hover:border-white/40"
-            >
-              Get in touch
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
           </div>
+        </Reveal>
+
+        <div className="mt-12 grid gap-14 lg:grid-cols-12 lg:gap-10">
+          <div className="flex flex-col lg:col-span-7">
+            <Reveal delay={80}>
+              <p className="font-mono text-[11px] tracking-[0.18em] text-faint uppercase">
+                <span className="text-accent">01</span> — Hello, I&apos;m
+              </p>
+              <h1 className="font-display mt-4 text-[clamp(3.4rem,9vw,7.2rem)] leading-[0.9] font-semibold tracking-[-0.04em] text-ink">
+                Hariom
+                <span className="mt-1 block font-serif text-[1.02em] font-normal tracking-[-0.02em] text-accent italic">
+                  Pathak
+                </span>
+              </h1>
+            </Reveal>
+
+            <Reveal delay={170}>
+              <div className="font-display mt-7 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xl font-medium text-ink sm:text-2xl">
+                <span>{profile.role}</span>
+                <span className="text-base font-normal text-muted sm:text-lg">
+                  based in {profile.location}
+                </span>
+              </div>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
+                I design &amp; build fast, minimal web experiences with{" "}
+                <span className="font-semibold text-ink">Next.js</span> and{" "}
+                <span className="font-semibold text-ink">TypeScript</span> — most recently{" "}
+                <a
+                  href="https://fineprint.hariompathak.in"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="link-sweep font-medium text-ink transition-colors hover:text-accent"
+                >
+                  FinePrint
+                </a>
+                , live on my own domain.
+              </p>
+            </Reveal>
+
+            <Reveal delay={260}>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <a
+                  href="#work"
+                  className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover active:scale-[0.98]"
+                >
+                  View work
+                  <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+                </a>
+                <a
+                  href="#contact"
+                  className="group inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink/40 hover:bg-ink/5 active:scale-[0.98]"
+                >
+                  Get in touch
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              </div>
+            </Reveal>
+
+            <Reveal delay={340}>
+              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2">
+                {socials.map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="link-sweep font-mono text-[11px] tracking-[0.16em] text-faint uppercase transition-colors hover:text-ink"
+                  >
+                    {s.label}
+                  </a>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+
+          <Reveal delay={200} className="lg:col-span-5">
+            <figure className="relative mx-auto max-w-sm lg:max-w-none">
+              <div
+                aria-hidden
+                className="absolute -inset-4 -z-10 rounded-[2.2rem] border border-line bg-elevated"
+              />
+              <div className="relative overflow-hidden rounded-[1.8rem] border border-line bg-surface">
+                <div className="group relative aspect-[4/5] overflow-hidden">
+                  <Image
+                    src="/image.jpeg"
+                    alt="Hariom Pathak"
+                    width={720}
+                    height={900}
+                    priority
+                    className="h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]"
+                  />
+                  <div
+                    aria-hidden
+                    className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 sm:p-6">
+                    <div>
+                      <p className="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.18em] text-white/70 uppercase">
+                        <MapPin className="h-3 w-3" /> {profile.location}
+                      </p>
+                      <p className="mt-1 font-serif text-2xl leading-tight text-white italic">
+                        EST. 2024 — v2.0
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <figcaption className="flex items-center justify-between gap-4 border-t border-line px-5 py-4">
+                  <span className="font-mono text-[10px] tracking-[0.16em] text-faint uppercase">
+                    {profile.tagline}
+                  </span>
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-emerald" />
+                </figcaption>
+              </div>
+              <div className="absolute top-5 -right-2 rotate-6 rounded-full bg-inverse px-3.5 py-1.5 font-mono text-[10px] tracking-[0.16em] text-on-inverse uppercase shadow-lg sm:-right-4">
+                Open to internships
+              </div>
+            </figure>
+          </Reveal>
         </div>
 
         {/* stats */}
-        <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-3">
-          {stats.map((s) => (
-            <div key={s.label} className="bg-[#081225] px-6 py-5">
-              <p className="font-display text-2xl font-bold text-[#F5F7FF]">{s.value}</p>
-              <p className="mt-1 font-mono text-[11px] tracking-[0.18em] text-[#718096] uppercase">
-                {s.label}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* socials */}
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
-          {socials.map((s) => (
-            <a
-              key={s.label}
-              href={s.href}
-              target="_blank"
-              rel="noreferrer"
-              className="font-mono text-xs tracking-[0.2em] text-[#718096] uppercase transition-colors hover:text-[#5B8CFF]"
-            >
-              {s.label}
-              <ArrowUpRight className="ml-1 inline h-3.5 w-3.5" />
-            </a>
-          ))}
-        </div>
+        <Reveal delay={300}>
+          <div className="mt-16 grid grid-cols-1 gap-8 border-t border-line pt-8 sm:grid-cols-3">
+            {stats.map((s) => (
+              <div key={s.label} className="flex items-baseline gap-4 sm:block">
+                <p className="font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+                  {s.value}
+                  <span className="text-accent">.</span>
+                </p>
+                <p className="mt-1 font-mono text-[11px] tracking-[0.14em] text-faint uppercase">
+                  {s.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

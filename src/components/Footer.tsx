@@ -1,39 +1,40 @@
-"use client";
-
 import { ArrowUp } from "lucide-react";
+import LocalTime from "./LocalTime";
 import { navLinks, profile, socials } from "@/data/portfolio";
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/10 bg-[#050B18]">
-      <div className="mx-auto max-w-7xl px-5 pt-16 pb-8 sm:px-8">
-        <div className="flex flex-col justify-between gap-10 md:flex-row">
+    <footer className="border-t border-line">
+      <div className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8">
+        <div className="flex flex-col justify-between gap-10 md:flex-row md:items-start">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="font-display flex h-9 w-9 items-center justify-center rounded-full bg-[#F5F7FF] text-sm font-bold text-[#050B18]">
+            <a href="#top" className="group inline-flex items-center gap-2.5">
+              <span className="font-display flex h-9 w-9 items-center justify-center rounded-full bg-inverse text-sm font-bold text-on-inverse transition-transform duration-300 group-hover:-rotate-6">
                 HP
               </span>
-              <span className="font-mono text-xs tracking-[0.25em] text-[#718096] uppercase">
-                {profile.name}
+              <span className="font-display text-lg font-semibold tracking-tight text-ink">
+                Hariom Pathak
               </span>
-            </div>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#718096]">
-              {profile.tagline}. Building fast, minimal products with Next.js &
-              TypeScript.
+            </a>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-faint">
+              {profile.tagline}. Building fast, minimal products with Next.js &amp; TypeScript.
             </p>
           </div>
 
-          <nav className="flex gap-14">
+          <nav className="flex gap-12 sm:gap-16">
             <div>
-              <p className="font-mono text-[11px] tracking-[0.25em] text-[#718096] uppercase">
+              <p className="font-mono text-[10px] tracking-[0.18em] text-faint uppercase">
                 Sitemap
               </p>
               <ul className="mt-4 space-y-2.5">
                 {navLinks.map((l) => (
                   <li key={l.href}>
-                    <a href={l.href} className="text-sm text-[#AAB4C5] transition-colors hover:text-[#5B8CFF]">
+                    <a
+                      href={l.href}
+                      className="text-sm text-muted transition-colors hover:text-accent"
+                    >
                       {l.label}
                     </a>
                   </li>
@@ -41,7 +42,7 @@ export default function Footer() {
               </ul>
             </div>
             <div>
-              <p className="font-mono text-[11px] tracking-[0.25em] text-[#718096] uppercase">
+              <p className="font-mono text-[10px] tracking-[0.18em] text-faint uppercase">
                 Socials
               </p>
               <ul className="mt-4 space-y-2.5">
@@ -51,7 +52,7 @@ export default function Footer() {
                       href={s.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-sm text-[#AAB4C5] transition-colors hover:text-[#5B8CFF]"
+                      className="text-sm text-muted transition-colors hover:text-accent"
                     >
                       {s.label}
                     </a>
@@ -61,21 +62,24 @@ export default function Footer() {
             </div>
           </nav>
 
-          <button
-            onClick={() => window.scrollTo({ top: 0 })}
-            className="flex h-12 w-12 items-center justify-center self-start rounded-full border border-white/15 text-[#F5F7FF] transition-colors hover:bg-[#F5F7FF] hover:text-[#050B18] md:self-center"
-            aria-label="Back to top"
-          >
-            <ArrowUp className="h-5 w-5" />
-          </button>
+          <div className="flex flex-col items-start gap-4 md:items-end">
+            <LocalTime />
+            <a
+              href="#top"
+              aria-label="Back to top"
+              className="group flex h-11 w-11 items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:border-transparent hover:bg-inverse hover:text-on-inverse"
+            >
+              <ArrowUp className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5" />
+            </a>
+          </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center">
-          <p className="font-mono text-[11px] tracking-[0.2em] text-[#718096] uppercase">
-            © {year} {profile.name} — All rights reserved
+        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-line pt-6 sm:flex-row sm:items-center">
+          <p className="font-mono text-[10px] tracking-[0.16em] text-faint uppercase">
+            © {year} {profile.name}. All rights reserved.
           </p>
-          <p className="font-mono text-[11px] tracking-[0.2em] text-[#718096] uppercase">
-            Built with Next.js & TypeScript
+          <p className="font-mono text-[10px] tracking-[0.16em] text-faint uppercase">
+            Built with Next.js &amp; TypeScript
           </p>
         </div>
       </div>

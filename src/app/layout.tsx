@@ -48,7 +48,7 @@ export const viewport: Viewport = {
   ],
 };
 
-const themeScript = `(function(){try{var q=new URLSearchParams(location.search).get("theme");var s=localStorage.getItem("theme");var light=window.matchMedia("(prefers-color-scheme: light)").matches;var t=(q==="light"||q==="dark")?q:((s==="light"||s==="dark")?s:(light?"light":"dark"));var e=document.documentElement;e.setAttribute("data-theme",t);e.classList.add("js");}catch(e){var el=document.documentElement;el.setAttribute("data-theme","dark");el.classList.add("js");}})();`;
+const themeScript = `(function(){try{var q=new URLSearchParams(location.search).get("theme");var s=localStorage.getItem("theme");var t=(q==="light"||q==="dark")?q:((s==="light"||s==="dark")?s:"light");var e=document.documentElement;e.setAttribute("data-theme",t);e.classList.add("js");}catch(e){var el=document.documentElement;el.setAttribute("data-theme","light");el.classList.add("js");}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

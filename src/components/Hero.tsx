@@ -84,7 +84,7 @@ export default function Hero() {
                     width={720}
                     height={1280}
                     priority
-                    className="h-full w-full object-cover object-[50%_38%] grayscale transition-transform duration-[1.6s] ease-out group-hover:scale-[1.03]"
+                    className="h-full w-full object-cover object-[50%_38%] transition-transform duration-[1.6s] ease-out group-hover:scale-[1.03]"
                   />
                 </div>
               </div>

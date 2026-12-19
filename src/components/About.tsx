@@ -21,7 +21,7 @@ export default function About() {
 
         <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-10">
           <Reveal className="lg:col-span-4">
-            <dl className="space-y-3 border-t border-line pt-6 text-sm">
+            <dl className="space-y-3 border-t-2 border-ink pt-6 text-sm">
               <div className="flex justify-between gap-4">
                 <dt className="text-faint">Based in</dt>
                 <dd className="text-right text-ink">{profile.location}</dd>
@@ -56,7 +56,7 @@ export default function About() {
               ))}
             </div>
 
-            <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+            <div className="mt-10 grid gap-[2px] overflow-hidden rounded-2xl border-2 border-ink bg-ink sm:grid-cols-2">
               <div className="bg-surface p-6 sm:p-7">
                 <GraduationCap className="h-5 w-5 text-accent" />
                 <p className="font-display mt-4 font-semibold text-ink">Education</p>

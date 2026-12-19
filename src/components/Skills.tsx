@@ -42,9 +42,9 @@ export default function Skills() {
         <div className="mt-12 grid gap-10 md:grid-cols-3">
           {skillGroups.map((group, i) => (
             <Reveal key={group.title} delay={i * 80}>
-              <div className="border-t border-line pt-5">
+              <div className="border-t-2 border-ink pt-5">
                 <div className="flex items-baseline justify-between">
-                  <h3 className="font-display text-lg font-semibold text-ink">
+                  <h3 className="font-display text-lg font-bold text-ink">
                     {group.title}
                   </h3>
                   <span className="font-mono text-[11px] text-faint">({group.index})</span>
@@ -53,7 +53,7 @@ export default function Skills() {
                   {group.skills.map((skill, row) => (
                     <li
                       key={skill.name}
-                      className="flex items-center justify-between gap-4 border-b border-line py-3 last:border-b-0"
+                      className="flex items-center justify-between gap-4 border-b border-line py-3 transition-transform duration-300 last:border-b-0 hover:translate-x-1"
                     >
                       <span className="text-sm text-muted">{skill.name}</span>
                       <LevelDots level={skill.level} base={row * 4} />
@@ -67,7 +67,7 @@ export default function Skills() {
 
         <Reveal delay={200}>
           <p className="mt-12 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-faint">
-            <span className="font-mono text-[11px] tracking-[0.16em] text-accent uppercase">
+            <span className="font-mono text-[11px] font-bold tracking-[0.16em] text-accent uppercase">
               Always learning
             </span>
             currently exploring databases, auth &amp; system design.

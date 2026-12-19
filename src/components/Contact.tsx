@@ -44,7 +44,7 @@ export default function Contact() {
   };
 
   const inputClass =
-    "mt-2 w-full rounded-xl border border-line bg-canvas px-4 py-3 text-sm text-ink transition-colors placeholder:text-faint focus:border-accent focus:outline-none";
+    "mt-2 w-full rounded-xl border-2 border-ink/20 bg-canvas px-4 py-3 text-sm text-ink transition-colors placeholder:text-faint focus:border-accent focus:outline-none";
 
   return (
     <section id="contact" className="scroll-mt-24 py-20 sm:py-28">
@@ -83,7 +83,7 @@ export default function Contact() {
                     type="button"
                     onClick={copyEmail}
                     aria-label="Copy email address"
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:bg-ink/5"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-ink text-ink transition-colors hover:bg-neon hover:text-on-neon"
                   >
                     {copied ? (
                       <Check className="h-3.5 w-3.5 text-emerald" />
@@ -103,14 +103,14 @@ export default function Contact() {
                     )}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover active:scale-[0.98]"
+                    className="btn-pop inline-flex items-center gap-2 rounded-full border-2 border-ink bg-accent px-5 py-2.5 text-sm font-bold text-on-accent"
                   >
                     <Mail className="h-4 w-4" />
                     Open in Gmail
                   </a>
                   <a
                     href={`mailto:${toEmail}`}
-                    className="group inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-ink/40 hover:bg-ink/5 active:scale-[0.98]"
+                    className="btn-pop group inline-flex items-center gap-2 rounded-full border-2 border-ink bg-surface px-5 py-2.5 text-sm font-bold text-ink hover:bg-neon hover:text-on-neon"
                   >
                     Mail app
                     <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -118,8 +118,8 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="border-t border-line pt-7">
-                <p className="font-mono text-[11px] tracking-[0.16em] text-faint uppercase">
+              <div className="border-t-2 border-ink pt-7">
+                <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-faint uppercase">
                   Elsewhere
                 </p>
                 <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
@@ -143,10 +143,10 @@ export default function Contact() {
           <Reveal delay={100} className="lg:col-span-7">
             <form
               onSubmit={onSubmitGmail}
-              className="rounded-[2rem] border border-line bg-surface p-6 sm:p-8 lg:p-10"
+              className="rounded-3xl border-2 border-ink bg-surface p-6 shadow-[6px_6px_0_0_var(--shadow-hard)] sm:p-8 lg:p-10"
             >
               <div>
-                <p className="font-display text-2xl font-semibold tracking-tight text-ink">
+                <p className="font-display text-3xl font-bold tracking-tight text-ink">
                   Send a message
                 </p>
                 <p className="mt-2 max-w-md text-sm leading-relaxed text-faint">
@@ -209,7 +209,7 @@ export default function Contact() {
                 </div>
                 <button
                   type="submit"
-                  className="group flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover active:scale-[0.99]"
+                  className="btn-pop group flex w-full items-center justify-center gap-2 rounded-xl border-2 border-ink bg-accent px-6 py-3.5 text-sm font-bold text-on-accent"
                 >
                   Send via Gmail
                   <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

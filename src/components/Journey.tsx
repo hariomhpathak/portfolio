@@ -21,11 +21,11 @@ export default function Journey() {
         <div className="mt-12">
           {journey.map((milestone, i) => (
             <Reveal key={`${milestone.title}-${i}`} delay={i * 60}>
-              <div className="grid gap-3 border-t border-line py-8 sm:grid-cols-12 sm:gap-6">
+              <div className="group grid gap-3 border-t-2 border-ink py-8 transition-colors sm:grid-cols-12 sm:gap-6">
                 <p className="font-serif text-2xl text-accent italic sm:col-span-2">
                   {milestone.year}
                 </p>
-                <h3 className="font-display text-lg font-semibold tracking-tight text-ink sm:col-span-4">
+                <h3 className="font-display text-lg font-bold tracking-tight text-ink transition-colors group-hover:text-accent sm:col-span-4">
                   {milestone.title}
                 </h3>
                 <p className="max-w-xl leading-relaxed text-muted sm:col-span-6">
@@ -36,7 +36,7 @@ export default function Journey() {
           ))}
 
           <Reveal>
-            <div className="flex flex-col items-start justify-between gap-5 border-t border-line pt-8 sm:flex-row sm:items-center">
+            <div className="flex flex-col items-start justify-between gap-5 border-t-2 border-ink pt-8 sm:flex-row sm:items-center">
               <p className="font-serif text-xl text-ink italic sm:text-2xl">
                 2026 —{" "}
                 <span className="text-accent">
@@ -45,7 +45,7 @@ export default function Journey() {
               </p>
               <a
                 href="#contact"
-                className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover active:scale-[0.98]"
+                className="btn-pop group inline-flex shrink-0 items-center gap-2 rounded-full border-2 border-ink bg-accent px-5 py-2.5 text-sm font-bold text-on-accent"
               >
                 Work with me
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

@@ -6,12 +6,12 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-line">
+    <footer className="border-t-2 border-ink">
       <div className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8">
         <div className="flex flex-col justify-between gap-10 md:flex-row md:items-start">
           <div>
             <a href="#top" className="group inline-flex items-center gap-2.5">
-              <span className="font-display flex h-9 w-9 items-center justify-center rounded-full bg-inverse text-sm font-bold text-on-inverse transition-transform duration-300 group-hover:-rotate-6">
+              <span className="font-display flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-inverse text-sm font-bold text-on-inverse transition-transform duration-300 group-hover:-rotate-6">
                 HP
               </span>
               <span className="font-display text-lg font-semibold tracking-tight text-ink">
@@ -67,7 +67,7 @@ export default function Footer() {
             <a
               href="#top"
               aria-label="Back to top"
-              className="group flex h-11 w-11 items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:border-transparent hover:bg-inverse hover:text-on-inverse"
+              className="btn-pop group flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink bg-surface text-ink hover:bg-inverse hover:text-on-inverse"
             >
               <ArrowUp className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5" />
             </a>

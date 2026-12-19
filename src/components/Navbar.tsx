@@ -55,14 +55,14 @@ export default function Navbar() {
     <>
       <header className="fixed inset-x-0 top-0 z-[80] px-4 pt-4 sm:px-6">
         <div
-          className={`mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border px-3 py-2 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 sm:px-4 ${
+          className={`mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border-2 px-3 py-2 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 sm:px-4 ${
             scrolled
-              ? "border-line bg-canvas/80 shadow-[0_12px_40px_-28px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+              ? "border-ink bg-canvas/90 shadow-[4px_4px_0_0_var(--shadow-hard)] backdrop-blur-xl"
               : "border-transparent bg-transparent"
           }`}
         >
           <a href="#top" className="group flex items-center gap-2.5 pl-1">
-            <span className="font-display flex h-8 w-8 items-center justify-center rounded-full bg-inverse text-[13px] font-bold text-on-inverse transition-transform duration-300 group-hover:-rotate-6">
+            <span className="font-display flex h-8 w-8 items-center justify-center rounded-full border-2 border-ink bg-inverse text-[13px] font-bold text-on-inverse transition-transform duration-300 group-hover:-rotate-6">
               HP
             </span>
             <span className="font-display hidden text-sm font-semibold tracking-tight text-ink sm:block">
@@ -70,7 +70,7 @@ export default function Navbar() {
             </span>
           </a>
 
-          <nav className="hidden items-center gap-0.5 rounded-full border border-line bg-surface/70 p-1 md:flex">
+          <nav className="hidden items-center gap-0.5 rounded-full border-2 border-ink bg-surface p-1 md:flex">
             {navLinks.map((link) => {
               const isActive = active === link.href.replace("#", "");
               return (
@@ -78,10 +78,10 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? "location" : undefined}
-                  className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-300 lg:px-4 ${
+                  className={`rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-colors duration-300 lg:px-4 ${
                     isActive
-                      ? "bg-ink/10 text-ink"
-                      : "text-muted hover:bg-ink/5 hover:text-ink"
+                      ? "bg-accent text-on-accent"
+                      : "text-muted hover:bg-neon hover:text-on-neon"
                   }`}
                 >
                   {link.label}
@@ -94,7 +94,7 @@ export default function Navbar() {
             <ThemeToggle />
             <a
               href="#contact"
-              className="group hidden items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-[13px] font-semibold text-on-accent transition-colors hover:bg-accent-hover active:scale-[0.98] sm:inline-flex"
+              className="btn-pop group hidden items-center gap-1.5 rounded-full border-2 border-ink bg-accent px-4 py-2 text-[13px] font-bold text-on-accent sm:inline-flex"
             >
               Let&apos;s talk
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -102,7 +102,7 @@ export default function Navbar() {
             <button
               onClick={() => setOpen(true)}
               aria-label="Open menu"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:bg-ink/5 md:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink text-ink transition-colors hover:bg-neon hover:text-on-neon md:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -127,7 +127,7 @@ export default function Navbar() {
             <button
               onClick={() => setOpen(false)}
               aria-label="Close menu"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:bg-ink/5"
+              className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink text-ink transition-colors hover:bg-neon hover:text-on-neon"
             >
               <X className="h-5 w-5" />
             </button>
@@ -158,7 +158,7 @@ export default function Navbar() {
                   0{i + 1}
                 </span>
                 <span
-                  className={`font-display text-3xl font-semibold tracking-tight transition-colors group-hover:text-accent ${
+                  className={`font-display text-4xl font-bold tracking-tight transition-colors group-hover:text-accent ${
                     isActive ? "text-accent" : "text-ink"
                   }`}
                 >

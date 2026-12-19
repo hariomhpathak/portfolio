@@ -13,7 +13,6 @@ export const profile = {
   bio: [
     "I'm Hariom Pathak, a second-year Diploma in Information Technology student at Silver Oak University, Ahmedabad, who loves turning ideas into fast, minimal products for the web.",
     "My stack is modern JavaScript — Next.js, React and TypeScript — and I care about the details: typography, motion, performance and pixel-perfect responsive layouts.",
-    "Most recently I designed, built and shipped FinePrint — a tool that reads the fine print so you don't have to — live on my own domain.",
   ],
   currently: [
     "Pursuing Diploma in IT (2nd year)",
@@ -30,7 +29,6 @@ export const socials = [
 
 export const stats = [
   { value: "02", label: "Year of Diploma in IT" },
-  { value: "01", label: "Product shipped to production" },
   { value: "10+", label: "Technologies in the toolbox" },
 ];
 
@@ -76,33 +74,6 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
-export type Project = {
-  title: string;
-  index: string;
-  year: string;
-  description: string;
-  tags: string[];
-  live?: string;
-  github?: string;
-  status: "Live" | "In progress" | "Concept";
-  featured?: boolean;
-};
-
-export const projects: Project[] = [
-  {
-    title: "FinePrint",
-    index: "01",
-    year: "2025",
-    description:
-      "Read the fine print, before you click. Paste any Terms of Service or Privacy Policy — or drop in a URL — and FinePrint distils it into a plain-English summary with the key risks flagged. Designed, built and deployed end-to-end on a custom domain.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "AI Summarization", "Vercel"],
-    live: "https://fineprint.hariompathak.in",
-    github: "https://github.com/hariompathak50339",
-    status: "Live",
-    featured: true,
-  },
-];
-
 export type Milestone = {
   year: string;
   title: string;
@@ -121,12 +92,6 @@ export const journey: Milestone[] = [
     title: "Went all-in on modern JavaScript",
     description:
       "React, Next.js and TypeScript. Learned by building — components, routing, APIs, deployments on Vercel.",
-  },
-  {
-    year: "2025",
-    title: "Shipped FinePrint to production",
-    description:
-      "Designed, built and deployed fineprint.hariompathak.in — my first live product on a custom domain.",
   },
   {
     year: "2026",
@@ -149,7 +114,6 @@ export const marqueeItems = [
 
 export const navLinks = [
   { label: "About", href: "#about" },
-  { label: "Work", href: "#work" },
   { label: "Skills", href: "#skills" },
   { label: "Journey", href: "#journey" },
   { label: "Contact", href: "#contact" },

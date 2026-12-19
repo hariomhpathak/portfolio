@@ -30,8 +30,8 @@ const serif = Instrument_Serif({
 export const metadata: Metadata = {
   title: "Hariom Pathak — Full-Stack Developer",
   description:
-    "Portfolio of Hariom Pathak, a Diploma in IT student building fast, minimal web experiences with Next.js and TypeScript. Creator of FinePrint.",
-  keywords: ["Hariom Pathak", "Portfolio", "Next.js", "TypeScript", "Web Developer", "FinePrint"],
+    "Portfolio of Hariom Pathak, a Diploma in IT student building fast, minimal web experiences with Next.js and TypeScript.",
+  keywords: ["Hariom Pathak", "Portfolio", "Next.js", "TypeScript", "Web Developer"],
   authors: [{ name: "Hariom Pathak" }],
   openGraph: {
     title: "Hariom Pathak — Full-Stack Developer",

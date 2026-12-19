@@ -72,7 +72,7 @@ export default function Contact() {
     <section id="contact" className="scroll-mt-24 py-20 sm:py-28">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <SectionHeading
-          index="05"
+          index="04"
           eyebrow="Contact"
           title={
             <>

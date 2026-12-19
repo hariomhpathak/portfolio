@@ -3,7 +3,6 @@ import ScrollProgress from "@/components/ScrollProgress";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
 import About from "@/components/About";
-import Work from "@/components/Work";
 import Skills from "@/components/Skills";
 import Journey from "@/components/Journey";
 import Contact from "@/components/Contact";
@@ -18,7 +17,6 @@ export default function Home() {
         <Hero />
         <Marquee />
         <About />
-        <Work />
         <Skills />
         <Journey />
         <Contact />

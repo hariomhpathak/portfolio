@@ -47,34 +47,25 @@ export default function Hero() {
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
                 I design &amp; build fast, minimal web experiences with{" "}
                 <span className="font-semibold text-ink">Next.js</span> and{" "}
-                <span className="font-semibold text-ink">TypeScript</span> — most recently{" "}
-                <a
-                  href="https://fineprint.hariompathak.in"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="link-sweep font-medium text-ink transition-colors hover:text-accent"
-                >
-                  FinePrint
-                </a>
-                , live on my own domain.
+                <span className="font-semibold text-ink">TypeScript</span>.
               </p>
             </Reveal>
 
             <Reveal delay={260}>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
-                  href="#work"
-                  className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover active:scale-[0.98]"
-                >
-                  View work
-                  <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
-                </a>
-                <a
                   href="#contact"
-                  className="group inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink/40 hover:bg-ink/5 active:scale-[0.98]"
+                  className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover active:scale-[0.98]"
                 >
                   Get in touch
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+                <a
+                  href="#skills"
+                  className="group inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink/40 hover:bg-ink/5 active:scale-[0.98]"
+                >
+                  View skills
+                  <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
                 </a>
               </div>
             </Reveal>
@@ -142,7 +133,7 @@ export default function Hero() {
 
         {/* stats */}
         <Reveal delay={300}>
-          <div className="mt-16 grid grid-cols-1 gap-8 border-t border-line pt-8 sm:grid-cols-3">
+          <div className="mt-16 grid grid-cols-1 gap-8 border-t border-line pt-8 sm:grid-cols-2">
             {stats.map((s, i) => (
               <div key={s.label} className="flex items-baseline gap-4 sm:block">
                 <p className="font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl">

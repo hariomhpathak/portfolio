@@ -29,7 +29,7 @@ export default function Skills() {
     <section id="skills" className="scroll-mt-24 py-20 sm:py-28">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <SectionHeading
-          index="03"
+          index="02"
           eyebrow="Skills"
           title={
             <>

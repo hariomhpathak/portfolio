@@ -7,8 +7,6 @@ export const profile = {
   college: "Silver Oak University, Ahmedabad",
   location: "India",
   email: "hariomhpathak@gmail.com",
-  phone: "+919723550339",
-  phoneDisplay: "+91 97235 50339",
   availability: "Open to internships & collaborations",
   bio: [
     "I'm Hariom Pathak, a second-year Diploma in Information Technology student at Silver Oak University, Ahmedabad, who loves turning ideas into fast, minimal products for the web.",

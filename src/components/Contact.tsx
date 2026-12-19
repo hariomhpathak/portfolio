@@ -1,15 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import {
-  ArrowUpRight,
-  Check,
-  Copy,
-  Mail,
-  MessageCircle,
-  Phone,
-  Send,
-} from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail, Send } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { profile, socials } from "@/data/portfolio";
@@ -17,28 +9,14 @@ import { profile, socials } from "@/data/portfolio";
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [copied, setCopied] = useState(false);
-  const [copiedPhone, setCopiedPhone] = useState(false);
 
   const toEmail = profile.email;
-  const phone = (profile as { phone?: string }).phone ?? "";
-  const phoneDisplay = (profile as { phoneDisplay?: string }).phoneDisplay ?? phone;
-  const whatsappNumber = phone.replace(/[^0-9]/g, "");
 
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(toEmail);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    } catch {
-      /* clipboard unavailable */
-    }
-  };
-
-  const copyPhone = async () => {
-    try {
-      await navigator.clipboard.writeText(phone);
-      setCopiedPhone(true);
-      setTimeout(() => setCopiedPhone(false), 2000);
     } catch {
       /* clipboard unavailable */
     }
@@ -139,58 +117,6 @@ export default function Contact() {
                   </a>
                 </div>
               </div>
-
-              {phone && (
-                <div className="border-t border-line pt-7">
-                  <p className="font-mono text-[11px] tracking-[0.16em] text-faint uppercase">
-                    Phone / WhatsApp
-                  </p>
-                  <div className="mt-3 flex flex-wrap items-center gap-3">
-                    <a
-                      href={`tel:${phone}`}
-                      className="link-sweep font-display text-lg font-semibold text-ink transition-colors hover:text-accent"
-                    >
-                      {phoneDisplay}
-                    </a>
-                    <button
-                      type="button"
-                      onClick={copyPhone}
-                      aria-label="Copy phone number"
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:bg-ink/5"
-                    >
-                      {copiedPhone ? (
-                        <Check className="h-3.5 w-3.5 text-emerald" />
-                      ) : (
-                        <Copy className="h-3.5 w-3.5" />
-                      )}
-                    </button>
-                  </div>
-                  <span role="status" aria-live="polite" className="sr-only">
-                    {copiedPhone ? "Phone number copied to clipboard" : ""}
-                  </span>
-
-                  <div className="mt-4 flex flex-wrap gap-3">
-                    <a
-                      href={`tel:${phone}`}
-                      className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover active:scale-[0.98]"
-                    >
-                      <Phone className="h-4 w-4" />
-                      Call me
-                    </a>
-                    <a
-                      href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-                        "Hi Hariom! I saw your portfolio and want to connect."
-                      )}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-ink/40 hover:bg-ink/5 active:scale-[0.98]"
-                    >
-                      <MessageCircle className="h-4 w-4" />
-                      WhatsApp
-                    </a>
-                  </div>
-                </div>
-              )}
 
               <div className="border-t border-line pt-7">
                 <p className="font-mono text-[11px] tracking-[0.16em] text-faint uppercase">

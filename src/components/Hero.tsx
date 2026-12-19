@@ -9,21 +9,7 @@ export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-        {/* top meta */}
-        <Reveal>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5 font-mono text-[11px] tracking-[0.18em] text-faint uppercase">
-            <span>Portfolio — 2026</span>
-            <span className="flex items-center gap-2 text-muted">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald opacity-60 motion-reduce:animate-none" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald" />
-              </span>
-              {profile.availability}
-            </span>
-          </div>
-        </Reveal>
-
-        <div className="mt-12 grid gap-14 lg:grid-cols-12 lg:gap-10">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="flex flex-col lg:col-span-7">
             <Reveal delay={80}>
               <p className="font-mono text-[11px] tracking-[0.18em] text-faint uppercase">
@@ -97,12 +83,12 @@ export default function Hero() {
                 <div className="relative overflow-hidden rounded-[1.8rem] border border-line bg-surface">
                   <div className="group relative aspect-[4/5] overflow-hidden">
                     <Image
-                      src="/image.jpeg"
+                      src="/portrait.jpeg"
                       alt="Hariom Pathak"
                       width={720}
-                      height={900}
+                      height={1280}
                       priority
-                      className="h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]"
+                      className="h-full w-full object-cover object-[50%_38%] transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]"
                     />
                     <div
                       aria-hidden

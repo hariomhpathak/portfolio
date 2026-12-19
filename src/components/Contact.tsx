@@ -114,13 +114,9 @@ export default function Contact() {
                     )}
                   </button>
                 </div>
-                <p
-                  className={`mt-2 font-mono text-[10px] tracking-[0.16em] uppercase ${
-                    copied ? "text-emerald" : "text-faint"
-                  }`}
-                >
-                  {copied ? "Copied to clipboard" : "Click the icon to copy"}
-                </p>
+                <span role="status" aria-live="polite" className="sr-only">
+                  {copied ? "Email address copied to clipboard" : ""}
+                </span>
 
                 <div className="mt-5 flex flex-wrap gap-3">
                   <a
@@ -169,13 +165,9 @@ export default function Contact() {
                       )}
                     </button>
                   </div>
-                  <p
-                    className={`mt-2 font-mono text-[10px] tracking-[0.16em] uppercase ${
-                      copiedPhone ? "text-emerald" : "text-faint"
-                    }`}
-                  >
-                    {copiedPhone ? "Number copied" : "Click the icon to copy"}
-                  </p>
+                  <span role="status" aria-live="polite" className="sr-only">
+                    {copiedPhone ? "Phone number copied to clipboard" : ""}
+                  </span>
 
                   <div className="mt-4 flex flex-wrap gap-3">
                     <a
@@ -238,10 +230,10 @@ export default function Contact() {
 
               <div className="mt-7 space-y-4">
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
+                  <div className="group">
                     <label
                       htmlFor="name"
-                      className="font-mono text-[10px] tracking-[0.16em] text-faint uppercase"
+                      className="font-mono text-[10px] tracking-[0.16em] text-faint uppercase transition-colors group-focus-within:text-accent"
                     >
                       Your name
                     </label>
@@ -254,10 +246,10 @@ export default function Contact() {
                       className={inputClass}
                     />
                   </div>
-                  <div>
+                  <div className="group">
                     <label
                       htmlFor="email"
-                      className="font-mono text-[10px] tracking-[0.16em] text-faint uppercase"
+                      className="font-mono text-[10px] tracking-[0.16em] text-faint uppercase transition-colors group-focus-within:text-accent"
                     >
                       Your email
                     </label>
@@ -272,10 +264,10 @@ export default function Contact() {
                     />
                   </div>
                 </div>
-                <div>
+                <div className="group">
                   <label
                     htmlFor="message"
-                    className="font-mono text-[10px] tracking-[0.16em] text-faint uppercase"
+                    className="font-mono text-[10px] tracking-[0.16em] text-faint uppercase transition-colors group-focus-within:text-accent"
                   >
                     Message
                   </label>

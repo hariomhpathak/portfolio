@@ -21,42 +21,27 @@ export default function About() {
 
         <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-10">
           <Reveal className="lg:col-span-4">
-            <div className="flex h-full flex-col justify-between gap-10">
-              <div>
-                <span
-                  aria-hidden
-                  className="font-serif block text-5xl leading-none text-accent italic"
-                >
-                  &ldquo;
-                </span>
-                <p className="font-serif mt-1 text-[1.7rem] leading-[1.25] text-ink italic">
-                  I care about the details: typography, motion, performance and pixel-perfect
-                  responsive layouts.
-                </p>
+            <dl className="space-y-3 border-t border-line pt-6 text-sm">
+              <div className="flex justify-between gap-4">
+                <dt className="text-faint">Based in</dt>
+                <dd className="text-right text-ink">{profile.location}</dd>
               </div>
-
-              <dl className="space-y-3 border-t border-line pt-6 text-sm">
-                <div className="flex justify-between gap-4">
-                  <dt className="text-faint">Based in</dt>
-                  <dd className="text-right text-ink">{profile.location}</dd>
-                </div>
-                <div className="flex justify-between gap-4">
-                  <dt className="text-faint">Studying</dt>
-                  <dd className="text-right text-ink">{profile.tagline}</dd>
-                </div>
-                <div className="flex justify-between gap-4">
-                  <dt className="text-faint">Focus</dt>
-                  <dd className="text-right text-ink">Next.js · TypeScript</dd>
-                </div>
-                <div className="flex justify-between gap-4">
-                  <dt className="text-faint">Status</dt>
-                  <dd className="flex items-center gap-2 text-right text-ink">
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald" />
-                    Open to internships
-                  </dd>
-                </div>
-              </dl>
-            </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-faint">Studying</dt>
+                <dd className="text-right text-ink">{profile.tagline}</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-faint">Focus</dt>
+                <dd className="text-right text-ink">Next.js · TypeScript</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-faint">Status</dt>
+                <dd className="flex items-center gap-2 text-right text-ink">
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald" />
+                  Open to internships
+                </dd>
+              </div>
+            </dl>
           </Reveal>
 
           <Reveal delay={100} className="lg:col-span-8">

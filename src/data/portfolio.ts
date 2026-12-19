@@ -26,7 +26,6 @@ export const profile = {
 export const socials = [
   { label: "GitHub", href: "https://github.com/hariompathak50339" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/hariom-pathak" },
-  { label: "Instagram", href: "https://www.instagram.com/hariompathak_0001" },
 ];
 
 export const stats = [

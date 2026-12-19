@@ -38,8 +38,6 @@
   --inverse: #14161b;
   --on-inverse: #f7f6f2;
   --emerald: #0f8a63;
-  --outline: rgba(20, 22, 27, 0.12);
-  --grid: rgba(47, 85, 212, 0.05);
   --glow-1: rgba(47, 85, 212, 0.07);
   --glow-2: rgba(47, 85, 212, 0.045);
   --glow-3: rgba(184, 142, 74, 0.05);
@@ -62,8 +60,6 @@
   --inverse: #eef2f8;
   --on-inverse: #060a12;
   --emerald: #34d399;
-  --outline: rgba(238, 242, 248, 0.14);
-  --grid: rgba(91, 140, 255, 0.06);
   --glow-1: rgba(79, 124, 255, 0.1);
   --glow-2: rgba(79, 124, 255, 0.06);
   --glow-3: rgba(79, 124, 255, 0.05);
@@ -156,26 +152,103 @@ body {
   background-size: 100% 1px;
 }
 
-/* ---- link underline sweep ---- */
-.nav-link {
-  position: relative;
-}
-.nav-link::after {
-  content: "";
+/* ---- section rule draw-in ---- */
+.section-rule {
   position: absolute;
+  top: -1px;
   left: 0;
-  right: 0;
-  bottom: -5px;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.7;
-  transform: scaleX(0);
+  height: 2px;
+  width: 64px;
+  background: var(--accent);
   transform-origin: left;
-  transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: calc(var(--reveal-delay, 0ms) + 140ms);
 }
-.nav-link:hover::after,
-.nav-link:focus-visible::after {
+.js .section-rule {
+  transform: scaleX(0);
+}
+.js .reveal.is-visible .section-rule {
   transform: scaleX(1);
+}
+
+/* ---- stat number rise-in ---- */
+.stat-rise {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.stat-rise > span {
+  display: inline-block;
+}
+.js .reveal .stat-rise > span {
+  transform: translateY(112%);
+  transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: calc(var(--reveal-delay, 0ms) + var(--stat-i, 0) * 90ms);
+}
+.js .reveal.is-visible .stat-rise > span {
+  transform: none;
+}
+
+/* ---- skill dot pop-in ---- */
+.skill-dot {
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.3s ease;
+  transition-delay: calc(var(--reveal-delay, 0ms) + var(--dot-i, 0) * 50ms);
+}
+.js .reveal .skill-dot {
+  transform: scale(0);
+  opacity: 0;
+}
+.js .reveal.is-visible .skill-dot {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* ---- pointer tilt ---- */
+.tilt {
+  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+/* ---- mobile menu link stagger ---- */
+.menu-link {
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ---- theme icon pop ---- */
+.theme-icon {
+  animation: icon-pop 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@keyframes icon-pop {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+/* ---- theme view transition ---- */
+::view-transition-old(root) {
+  animation: none;
+}
+::view-transition-new(root) {
+  animation: theme-reveal 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0px at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--theme-r, 150vmax) at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
 }
 
 /* ---- card hover ---- */
@@ -215,25 +288,6 @@ body {
   }
 }
 
-/* ---- outlined display text ---- */
-.text-outline {
-  -webkit-text-stroke: 1.5px var(--outline);
-  color: transparent;
-}
-@media (min-width: 768px) {
-  .text-outline {
-    -webkit-text-stroke-width: 2px;
-  }
-}
-
-/* ---- background grid ---- */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, var(--grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-  background-size: 72px 72px;
-}
-
 /* ---- subtle atmosphere ---- */
 .atmosphere {
   background:
@@ -259,6 +313,27 @@ body {
   .card-lift:hover {
     transform: none;
     transition: none;
+  }
+  .tilt {
+    transform: none !important;
+    transition: none;
+  }
+  .stat-rise > span,
+  .skill-dot {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+  .section-rule,
+  .menu-link {
+    transition: none;
+  }
+  .theme-icon {
+    animation: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
   }
   .theme-switching,
   .theme-switching *,

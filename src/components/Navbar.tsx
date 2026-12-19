@@ -5,9 +5,12 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { navLinks, profile, socials } from "@/data/portfolio";
 
+const sectionIds = navLinks.map((link) => link.href.replace("#", ""));
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -24,6 +27,29 @@ export default function Navbar() {
       document.body.style.overflow = previous;
     };
   }, [open]);
+
+  useEffect(() => {
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (!sections.length || !("IntersectionObserver" in window)) return;
+
+    const visible = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        }
+        setActive(sectionIds.find((id) => visible.has(id)) ?? "");
+      },
+      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <>
@@ -45,15 +71,23 @@ export default function Navbar() {
           </a>
 
           <nav className="hidden items-center gap-0.5 rounded-full border border-line bg-surface/70 p-1 md:flex">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-muted transition-colors hover:bg-ink/5 hover:text-ink lg:px-4"
-              >
-                {link.label}
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = active === link.href.replace("#", "");
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-300 lg:px-4 ${
+                    isActive
+                      ? "bg-ink/10 text-ink"
+                      : "text-muted hover:bg-ink/5 hover:text-ink"
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-2">
@@ -101,19 +135,38 @@ export default function Navbar() {
         </div>
 
         <nav className="flex flex-1 flex-col justify-center gap-0 px-6">
-          {navLinks.map((link, i) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className="group flex items-baseline gap-4 border-b border-line py-4"
-            >
-              <span className="font-serif text-lg text-accent italic">0{i + 1}</span>
-              <span className="font-display text-3xl font-semibold tracking-tight text-ink transition-colors group-hover:text-accent">
-                {link.label}
-              </span>
-            </a>
-          ))}
+          {navLinks.map((link, i) => {
+            const isActive = active === link.href.replace("#", "");
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                aria-current={isActive ? "location" : undefined}
+                className="menu-link group flex items-baseline gap-4 border-b border-line py-4"
+                style={{
+                  opacity: open ? 1 : 0,
+                  transform: open ? "none" : "translateY(14px)",
+                  transitionDelay: open ? `${120 + i * 55}ms` : "0ms",
+                }}
+              >
+                <span
+                  className={`font-serif text-lg italic transition-colors ${
+                    isActive ? "text-accent" : "text-accent/70"
+                  }`}
+                >
+                  0{i + 1}
+                </span>
+                <span
+                  className={`font-display text-3xl font-semibold tracking-tight transition-colors group-hover:text-accent ${
+                    isActive ? "text-accent" : "text-ink"
+                  }`}
+                >
+                  {link.label}
+                </span>
+              </a>
+            );
+          })}
         </nav>
 
         <div className="flex items-center justify-between gap-4 px-6 pb-10">

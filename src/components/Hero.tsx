@@ -1,6 +1,8 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
 import Reveal from "./Reveal";
+import Tilt from "./Tilt";
 import { profile, socials, stats } from "@/data/portfolio";
 
 export default function Hero() {
@@ -95,57 +97,58 @@ export default function Hero() {
           </div>
 
           <Reveal delay={200} className="lg:col-span-5">
-            <figure className="relative mx-auto max-w-sm lg:max-w-none">
-              <div
-                aria-hidden
-                className="absolute -inset-4 -z-10 rounded-[2.2rem] border border-line bg-elevated"
-              />
-              <div className="relative overflow-hidden rounded-[1.8rem] border border-line bg-surface">
-                <div className="group relative aspect-[4/5] overflow-hidden">
-                  <Image
-                    src="/image.jpeg"
-                    alt="Hariom Pathak"
-                    width={720}
-                    height={900}
-                    priority
-                    className="h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]"
-                  />
-                  <div
-                    aria-hidden
-                    className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 sm:p-6">
-                    <div>
-                      <p className="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.18em] text-white/70 uppercase">
-                        <MapPin className="h-3 w-3" /> {profile.location}
-                      </p>
-                      <p className="mt-1 font-serif text-2xl leading-tight text-white italic">
-                        EST. 2024 — v2.0
-                      </p>
+            <Tilt className="relative mx-auto w-full max-w-sm lg:max-w-none">
+              <figure className="relative">
+                <div
+                  aria-hidden
+                  className="absolute -inset-4 -z-10 rounded-[2.2rem] border border-line bg-elevated"
+                />
+                <div className="relative overflow-hidden rounded-[1.8rem] border border-line bg-surface">
+                  <div className="group relative aspect-[4/5] overflow-hidden">
+                    <Image
+                      src="/image.jpeg"
+                      alt="Hariom Pathak"
+                      width={720}
+                      height={900}
+                      priority
+                      className="h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]"
+                    />
+                    <div
+                      aria-hidden
+                      className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 sm:p-6">
+                      <div>
+                        <p className="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.18em] text-white/70 uppercase">
+                          <MapPin className="h-3 w-3" /> {profile.location}
+                        </p>
+                        <p className="mt-1 font-serif text-2xl leading-tight text-white italic">
+                          EST. 2024 — v2.0
+                        </p>
+                      </div>
                     </div>
                   </div>
+                  <figcaption className="flex items-center justify-between gap-4 border-t border-line px-5 py-4">
+                    <span className="font-mono text-[10px] tracking-[0.16em] text-faint uppercase">
+                      {profile.tagline}
+                    </span>
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-emerald" />
+                  </figcaption>
                 </div>
-                <figcaption className="flex items-center justify-between gap-4 border-t border-line px-5 py-4">
-                  <span className="font-mono text-[10px] tracking-[0.16em] text-faint uppercase">
-                    {profile.tagline}
-                  </span>
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-emerald" />
-                </figcaption>
-              </div>
-              <div className="absolute top-5 -right-2 rotate-6 rounded-full bg-inverse px-3.5 py-1.5 font-mono text-[10px] tracking-[0.16em] text-on-inverse uppercase shadow-lg sm:-right-4">
-                Open to internships
-              </div>
-            </figure>
+              </figure>
+            </Tilt>
           </Reveal>
         </div>
 
         {/* stats */}
         <Reveal delay={300}>
           <div className="mt-16 grid grid-cols-1 gap-8 border-t border-line pt-8 sm:grid-cols-3">
-            {stats.map((s) => (
+            {stats.map((s, i) => (
               <div key={s.label} className="flex items-baseline gap-4 sm:block">
                 <p className="font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
-                  {s.value}
+                  <span className="stat-rise">
+                    <span style={{ "--stat-i": i } as CSSProperties}>{s.value}</span>
+                  </span>
                   <span className="text-accent">.</span>
                 </p>
                 <p className="mt-1 font-mono text-[11px] tracking-[0.14em] text-faint uppercase">

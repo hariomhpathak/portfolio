@@ -73,6 +73,30 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
+export type Project = {
+  title: string;
+  index: string;
+  year: string;
+  description: string;
+  tags: string[];
+  live?: string;
+  github?: string;
+  status: "Live" | "In progress" | "Concept";
+};
+
+export const projects: Project[] = [
+  {
+    title: "PromptKit",
+    index: "01",
+    year: "2026",
+    description:
+      "Turn a plain-English idea into a structured, copy-ready coding prompt. Pick a model, stack and project type, and PromptKit builds a goal-first spec with core features, edge cases and output rules — bring your own Groq API key; everything stays in your browser.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Groq API", "AI Prompting"],
+    live: "https://promptkit.hariompathak.in",
+    status: "Live",
+  },
+];
+
 export type Milestone = {
   year: string;
   title: string;
@@ -113,6 +137,7 @@ export const marqueeItems = [
 
 export const navLinks = [
   { label: "About", href: "#about" },
+  { label: "Work", href: "#work" },
   { label: "Skills", href: "#skills" },
   { label: "Journey", href: "#journey" },
   { label: "Contact", href: "#contact" },

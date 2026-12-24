@@ -1,7 +1,36 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Inter_Tight, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import InlineScript from "@/components/InlineScript";
+import { profile, socials } from "@/data/portfolio";
 import "./globals.css";
+
+const siteUrl = "https://www.hariompathak.in";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: profile.name,
+      url: siteUrl,
+      jobTitle: profile.role,
+      description:
+        "Portfolio of Hariom Pathak, a Diploma in IT student building fast, minimal web experiences with Next.js and TypeScript.",
+      sameAs: socials.map((social) => social.href),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: profile.name,
+      description:
+        "Portfolio of Hariom Pathak, a Diploma in IT student building fast, minimal web experiences with Next.js and TypeScript.",
+      inLanguage: "en",
+      publisher: { "@id": `${siteUrl}/#person` },
+    },
+  ],
+};
 
 const display = Inter_Tight({
   variable: "--font-inter-tight",
@@ -55,6 +84,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <head>
         <InlineScript html={themeScript} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
       </head>
       <body
         className={`${display.variable} ${sans.variable} ${mono.variable} ${serif.variable} bg-canvas text-muted antialiased`}

@@ -1,6 +1,14 @@
+import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import LocalTime from "./LocalTime";
 import { navLinks, profile, socials } from "@/data/portfolio";
+
+const pageLinks: Record<string, string> = {
+  "#about": "/about",
+  "#contact": "/contact",
+};
+
+const footerHref = (href: string) => pageLinks[href] ?? `/${href}`;
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -10,12 +18,12 @@ export default function Footer() {
       <div className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8">
         <div className="flex flex-col justify-between gap-10 md:flex-row md:items-start">
           <div>
-            <a href="#top" className="group inline-flex items-center gap-3">
+            <Link href="/#top" className="group inline-flex items-center gap-3">
               <span className="font-serif flex h-9 w-9 items-center justify-center border border-ink bg-ink text-base leading-none text-on-accent transition-colors duration-300 group-hover:bg-canvas group-hover:text-ink">
                 H
               </span>
               <span className="font-serif text-xl leading-none text-ink">Hariom Pathak</span>
-            </a>
+            </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-faint">
               {profile.tagline}. Building fast, minimal products with Next.js &amp; TypeScript.
             </p>
@@ -30,7 +38,7 @@ export default function Footer() {
                 {navLinks.map((l) => (
                   <li key={l.href}>
                     <a
-                      href={l.href}
+                      href={footerHref(l.href)}
                       className="link-sweep text-sm text-muted transition-colors hover:text-ink"
                     >
                       {l.label}
@@ -62,13 +70,13 @@ export default function Footer() {
 
           <div className="flex flex-col items-start gap-4 md:items-end">
             <LocalTime />
-            <a
-              href="#top"
+            <Link
+              href="/#top"
               aria-label="Back to top"
               className="group flex h-10 w-10 items-center justify-center border border-ink text-ink transition-colors duration-300 hover:bg-ink hover:text-canvas"
             >
               <ArrowUp className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5" />
-            </a>
+            </Link>
           </div>
         </div>
 

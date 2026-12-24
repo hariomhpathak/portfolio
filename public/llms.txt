@@ -1,0 +1,16 @@
+# Hariom Pathak
+
+> Portfolio of Hariom Pathak, a Diploma in IT student building fast, minimal web experiences with Next.js and TypeScript.
+
+## Pages
+
+- [Hariom Pathak — Full-Stack Developer](https://www.hariompathak.in/): Portfolio, projects, skills, journey and contact details.
+- [About](https://www.hariompathak.in/about): Background, education and what Hariom is currently working on.
+- [Contact](https://www.hariompathak.in/contact): Email, social links and a contact form.
+
+## Links
+
+- [GitHub](https://github.com/hariompathak50339)
+- [LinkedIn](https://www.linkedin.com/in/hariom-pathak)
+- [X](https://x.com/HariomHpathak)
+- [PromptKit](https://promptkit.hariompathak.in)

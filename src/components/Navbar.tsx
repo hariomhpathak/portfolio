@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { navLinks, profile, socials } from "@/data/portfolio";
@@ -8,6 +9,9 @@ import { navLinks, profile, socials } from "@/data/portfolio";
 const sectionIds = navLinks.map((link) => link.href.replace("#", ""));
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const linkHref = (href: string) => (isHome ? href : `/${href}`);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
@@ -59,7 +63,7 @@ export default function Navbar() {
         }`}
       >
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
-          <a href="#top" className="group flex items-center gap-3">
+          <a href={linkHref("#top")} className="group flex items-center gap-3">
             <span className="font-serif flex h-8 w-8 items-center justify-center border border-ink bg-ink text-base leading-none text-on-accent transition-colors duration-300 group-hover:bg-canvas group-hover:text-ink">
               H
             </span>
@@ -74,7 +78,7 @@ export default function Navbar() {
               return (
                 <a
                   key={link.href}
-                  href={link.href}
+                  href={linkHref(link.href)}
                   aria-current={isActive ? "location" : undefined}
                   className={`group relative pb-1 font-mono text-[10px] tracking-[0.18em] uppercase transition-colors ${
                     isActive ? "text-ink" : "text-muted hover:text-ink"
@@ -96,7 +100,7 @@ export default function Navbar() {
           <div className="flex items-center gap-2.5">
             <ThemeToggle />
             <a
-              href="#contact"
+              href={linkHref("#contact")}
               className="group hidden items-center gap-1.5 border border-ink px-4 py-2 font-mono text-[10px] font-medium tracking-[0.18em] text-ink uppercase transition-colors duration-300 hover:bg-ink hover:text-canvas sm:inline-flex"
             >
               Let&apos;s talk
@@ -143,7 +147,7 @@ export default function Navbar() {
             return (
               <a
                 key={link.href}
-                href={link.href}
+                href={linkHref(link.href)}
                 onClick={() => setOpen(false)}
                 aria-current={isActive ? "location" : undefined}
                 className="menu-link group flex items-baseline gap-4 border-b border-line py-5 first:border-t first:border-line"

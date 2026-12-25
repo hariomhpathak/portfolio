@@ -86,8 +86,18 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "PromptKit",
+    title: "Intervexa",
     index: "01",
+    year: "2026",
+    description:
+      "An AI-powered interview preparation platform for realistic written and voice-based mock interviews. Tailors questions to your role, difficulty, company and resume, scores answers across six evaluation dimensions, and turns results into model answers, a 7-day improvement roadmap and a downloadable PDF report — with resume analysis and practice in English, Hindi and Gujarati.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "AI", "Voice AI"],
+    live: "https://intervexa.hariompathak.in",
+    status: "Live",
+  },
+  {
+    title: "PromptKit",
+    index: "02",
     year: "2026",
     description:
       "Turn a plain-English idea into a structured, copy-ready coding prompt. Pick a model, stack and project type, and PromptKit builds a goal-first spec with core features, edge cases and output rules — bring your own Groq API key; everything stays in your browser.",
